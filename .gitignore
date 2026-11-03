@@ -5,3 +5,20 @@ __pycache__/
 .Python
 .env
 .DS_Store
+Thumbs.db
+
+node_modules/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.idea/
+.vscode/
+*.log
+*.orig
+*.rej
+
+CHECKLIST.md
+
+Unraveling Noise in 3D Point Clouds A Comprehensive Survey.pdf

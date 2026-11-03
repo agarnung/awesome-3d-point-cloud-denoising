@@ -2,7 +2,8 @@
 """Update README citation emojis via Semantic Scholar Graph API, with OpenAlex fallback.
 
 Reads paper ids from config.yaml, maps influential/citation counts to ◼️🔹🔸🔥🌟,
-and rewrites matching lines in README.md. Optional env: S2_API_KEY.
+and rewrites the citation emoji of the matching markdown link in README.md.
+Optional env: S2_API_KEY.
 """
 from __future__ import annotations
 
@@ -60,6 +61,14 @@ def get_emoji(count: int | None) -> str | None:
     if count >= 5:
         return "🔹"
     return "◼️"
+
+
+def line_matches_name(line: str, name: str) -> bool:
+    match = re.match(r"- \[([^\]]+)\]\(https?://", line)
+    if not match:
+        return False
+    title = match.group(1)
+    return title == name or title.startswith(name + " (")
 
 
 def replace_emoji(line: str, new_emoji: str | None) -> str:
@@ -223,7 +232,7 @@ def main() -> None:
         emoji = get_emoji(count)
         matched = False
         for i, line in enumerate(lines):
-            if name in line:
+            if line_matches_name(line, name):
                 new_line = replace_emoji(line, emoji)
                 if new_line != line:
                     lines[i] = new_line
